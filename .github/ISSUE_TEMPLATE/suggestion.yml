@@ -1,0 +1,16 @@
+name: Suggestion
+description: A known bug of the original game to fix, or an improvement.
+labels: ["enhancement", "triage"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What and why
+      description: The problem in the original game, or the improvement, and where it shows.
+    validations:
+      required: true
+  - type: textarea
+    id: refs
+    attributes:
+      label: References
+      description: Other patches or mods that fix it, links, a save that shows it.

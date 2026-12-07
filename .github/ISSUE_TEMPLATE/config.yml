@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How to write a good report
+    url: https://github.com/OpenElysium/open-elysium-issues#what-a-good-report-holds
+    about: What to include, and where console.log is written.

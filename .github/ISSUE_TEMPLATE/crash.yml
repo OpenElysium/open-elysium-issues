@@ -1,0 +1,78 @@
+name: Crash
+description: The game closes, freezes or shows an error dialog.
+labels: ["crash", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search the existing issues first: if yours is there, add to it.
+        Check the install notes in your release's CHANGELOG.txt first.
+  - type: input
+    id: release
+    attributes:
+      label: Release
+      description: The first line of CHANGELOG.txt.
+      placeholder: Open Elysium 1.3-alpha-1
+    validations:
+      required: true
+  - type: dropdown
+    id: store
+    attributes:
+      label: Copy of the game
+      options:
+        - Steam
+        - GOG
+        - CD / other
+    validations:
+      required: true
+  - type: input
+    id: cmdline
+    attributes:
+      label: Command line
+      description: The options you start the game with, including any mod.
+      placeholder: -window -condebug
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Closes to the desktop
+        - Error dialog
+        - Freezes (no response)
+        - Crashes at start
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What you were doing
+      description: The map or place, and the last thing you did before the crash.
+    validations:
+      required: true
+  - type: dropdown
+    id: always
+    attributes:
+      label: Does it happen every time?
+      options:
+        - Every time
+        - Sometimes
+        - Once
+  - type: textarea
+    id: dialog
+    attributes:
+      label: Error text
+      description: The text of any error dialog, copied (Ctrl+C on the dialog copies it).
+      render: text
+  - type: textarea
+    id: files
+    attributes:
+      label: console.log, save and crash dump
+      description: |
+        Start the game with `-condebug`; the log is `logs\console.log` in the game's data folder
+        (create the `logs` folder first). Drag in the log, a zipped save from before the crash, and
+        any `.mdmp` file the game wrote (zipped).
+  - type: textarea
+    id: system
+    attributes:
+      label: System
+      description: Windows version, GPU, resolution, anything else that may matter.
